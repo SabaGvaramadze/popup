@@ -1,0 +1,3 @@
+simple popup utility in c++ and SDL2
+complies with SDL2 and SDL2_ttf libraries
+call -h for flag descriptions
