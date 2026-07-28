@@ -20,15 +20,15 @@ int parse_flags(int argc,char** argv,popup_options *options);
 int main(int argc,char **argv){
 	if(argc == 1)return -1;
   
-  popup_options options = {
-    .font_path = "",
-    .color = {255,255,255,255},
-    .timeout = 1,
-    .text = "",
-    .window_name = "popup"
-  };
+	popup_options options = {
+		.font_path = "",
+		.color = {255,255,255,255},
+		.timeout = 1,
+		.text = "hi",
+		.window_name = "popup"
+	};
 
-  parse_flags(argc,argv,&options);
+	parse_flags(argc,argv,&options);
 
 	SDL_Init(SDL_INIT_VIDEO);
 	TTF_Init();
@@ -78,22 +78,23 @@ int parse_flags(int argc,char** argv,popup_options *options){
   if(argc ==1) return -1;
   for(int i=1;i<argc;i++){
     if(strcmp(argv[i],"-h")==0 || strcmp(argv[i],"-help")==0){
-      printf("-f [font path]");
-      printf("-c [red] [green] [blue]");
-      printf("-t [displayed text]");
-      printf("-w [winwow title]");
+      printf("-f  [font path]\n");
+      printf("-c  [red] [green] [blue]\n");
+      printf("-t  [displayed text]\n");
+      printf("-w  [window title]\n");
+      printf("-to [timeout]\n");
   
     }
     if(strcmp(argv[i],"-f")==0){
       if(i+1 >= argc){
-        printf("please provide a value for the -f flag");
+        printf("please provide a value for the -f flag\n");
       }
       options->font_path = string(argv[i+1]);
     }
 
     if(strcmp(argv[i],"-c")==0){
       if(i+3 >= argc){
-        printf("please provide values for the -c flag");
+        printf("please provide values for the -c flag\n");
       }
       options->color = {
           (Uint8)strtol(argv[i+1],NULL,10),
@@ -104,19 +105,19 @@ int parse_flags(int argc,char** argv,popup_options *options){
     }
     if(strcmp(argv[i],"-t")==0){
       if(i+1 >= argc){
-        printf("please provide a value for the -t flag");
+        printf("please provide a value for the -t flag\n");
       }
       options->text = string(argv[i+1]);
     }
     if(strcmp(argv[i],"-w")==0){
       if(i+1 >= argc){
-        printf("please provide a value for the -w flag");
+        printf("please provide a value for the -w flag\n");
       }
       options->window_name = string(argv[i+1]);
     }
     if(strcmp(argv[i],"-to")==0){
       if(i+1 >= argc){
-        printf("please provide a value for the -to flag");
+        printf("please provide a value for the -to flag\n");
       }
       options->timeout = strtod(argv[i+1],NULL);
     }
